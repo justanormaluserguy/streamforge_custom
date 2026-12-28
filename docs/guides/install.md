@@ -161,6 +161,7 @@ you don't use and they disappear from the sidebar.
 | Deluge | The Web UI's address, usually port 8112, and its password (there is no username). The Web UI has to be connected to a daemon; if it isn't, StreamForge connects to the first one in the Web UI's Connection Manager. Labels from Deluge's Label plugin show as categories (**Settings → Download clients**). |
 | SABnzbd | Config → General → API Key (**Settings → Download clients**) |
 | Haul | Settings → Integration → API tokens. Connects to Haul's REST API (`/api`) with a Bearer token for live speeds, active hosters, dynamic hoster quotas, free disk space, pause/resume, removal (with or without files) and speed limits (**Settings → Download clients**). |
+| Quasarr | Settings → Arr connection → API Key. Connects to Quasarr's native DDL API (`/api/v1`, Quasarr 9+) for pending CAPTCHAs, downloads, source health, retry and removal (**Settings → Library apps**). |
 | Infinidisk | Your Infinidisk settings (optional if its status endpoint is public) |
 | Tdarr | The server's address, usually port 8265. A key is needed only with Tdarr's authentication on (Tools → API keys). Under **Settings → More apps**. |
 | Unmanic | The address, usually port 8888. A key is needed only if Unmanic is behind authentication. Under **Settings → More apps**. |

@@ -17,7 +17,7 @@
 A modern control centre for a **Jellyfin, Plex, Emby or Silo** media server and the
 services around it: **Sonarr, Radarr, Lidarr, Readarr, Whisparr, Bazarr, Shoko, Prowlarr, Seerr,
 autobrr, Tdarr, Unmanic, Audiobookshelf, Spokarr, Infinidisk, Kometa and your download clients** (qBittorrent, Transmission, BiglyBT,
-rTorrent, Deluge, SABnzbd, NZBGet, Haul). Each install watches one media server, chosen on first run; then
+rTorrent, Deluge, SABnzbd, NZBGet, Haul) and **Quasarr**. Each install watches one media server, chosen on first run; then
 StreamForge finds your apps on the network so you only paste their keys.
 Using Plex, Emby or Silo? See [Plex, Emby and Silo households](#plex-emby-and-silo-households).
 
@@ -633,6 +633,7 @@ immediately; no restart is needed. Skip any service you don't run.
 | Deluge | The Web UI's address (port 8112) and its password; there is no username. The Web UI must be able to reach a daemon: StreamForge connects to the first one in its Connection Manager if it isn't connected yet (Settings → Download clients) |
 | SABnzbd | Config → General → API Key (Settings → Download clients) |
 | Haul | Settings → Integration → API tokens (Bearer token; live speeds, active hosters, dynamic hoster quotas, pause/resume and speed limits; Settings → Download clients) |
+| Quasarr | Settings → Arr connection → API Key (uses the `/api/v1` native DDL API, Quasarr 9+; CAPTCHA queue, downloads and source health; Settings → Library apps) |
 | Infinidisk | Your Infinidisk settings (optional if its status endpoint is public) |
 
 > **Addresses are resolved from inside the container.** `localhost` means the
