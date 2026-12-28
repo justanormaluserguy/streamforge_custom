@@ -2,7 +2,31 @@
   <img src="public/favicon.svg" alt="StreamForge logo" width="112" height="112">
 </p>
 
-<h1 align="center">StreamForge</h1>
+<h1 align="center">StreamForge (Custom Build)</h1>
+
+> **Custom build of [ashveebee/streamforge](https://github.com/ashveebee/streamforge)** bundling three enhancements submitted upstream:
+>
+> - **Haul download client** ([upstream #125](https://github.com/ashveebee/streamforge/pull/125)) — Bearer token auth, live speeds, pause/resume/speed limits, per-download hoster pills, and dynamic hoster quotas (finite-quota accounts + live per-hoster limit detection while hiding healthy unlimited accounts).
+> - **Quasarr dedicated app** ([upstream #126](https://github.com/ashveebee/streamforge/pull/126)) — native `/api/v1` DDL integration (`/quasarr`) with Pending CAPTCHAs (one-click *Solve CAPTCHA* links), filterable downloads with Retry/Remove, and Sources & Health overview.
+> - **Browser-side Plex OAuth login** ([upstream #127](https://github.com/ashveebee/streamforge/pull/127)) — creates the Plex PIN in the user's browser (eliminating Plex's foreign-device Security Alert) and automatically closes the login popup via `/plex-done`.
+>
+> ### Quick start (Docker)
+>
+> ```yaml
+> services:
+>   streamforge:
+>     image: ghcr.io/justanormaluserguy/streamforge_custom:latest
+>     container_name: streamforge
+>     restart: unless-stopped
+>     ports:
+>       - "4000:4000"
+>     volumes:
+>       - ./data:/data
+> ```
+>
+> Multi-arch (`linux/amd64`, `linux/arm64`) images are built automatically on every push to `main`. You can also build directly from this repository with `docker build -t streamforge-custom .`.
+
+---
 
 <div align="center">
 
