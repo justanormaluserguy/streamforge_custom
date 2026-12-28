@@ -27,7 +27,7 @@ commented lines you need:
 ```yaml
 services:
   streamforge:
-    image: ghcr.io/ashveebee/streamforge:latest
+    image: ghcr.io/justanormaluserguy/streamforge_custom:latest
     container_name: streamforge
     ports:
       - "4000:4000"
@@ -90,8 +90,9 @@ user's watch history, and warn you about pending restarts.
 ### Plex
 
 1. Choose **Plex** and click **Sign in with Plex**.
-2. A plex.tv window opens. Approve it with the **account that owns your Plex
-   server**.
+2. A plex.tv window opens (using a browser-created PIN so Plex does not show a
+   foreign-device Security Alert). Approve it with the **account that owns your
+   Plex server**; the popup closes automatically once approved.
 3. Pick the server. StreamForge finds its address itself, preferring the local
    one.
 

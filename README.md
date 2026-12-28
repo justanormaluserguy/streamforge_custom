@@ -33,8 +33,9 @@
 [![Latest release](https://img.shields.io/github/v/release/ashveebee/streamforge?sort=semver&display_name=tag&label=latest&logo=github)](https://github.com/ashveebee/streamforge/releases/latest)
 [![Latest pre-release](https://img.shields.io/github/v/release/ashveebee/streamforge?include_prereleases&sort=semver&display_name=tag&label=pre-release&logo=github)](https://github.com/ashveebee/streamforge/releases)
 [![Release date](https://img.shields.io/github/release-date/ashveebee/streamforge?label=released)](https://github.com/ashveebee/streamforge/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/ashveebee/streamforge/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/ashveebee/streamforge/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/ashveebee/streamforge)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/justanormaluserguy/streamforge_custom/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/justanormaluserguy/streamforge_custom/actions/workflows/ci.yml)
+[![Docker](https://img.shields.io/github/actions/workflow/status/justanormaluserguy/streamforge_custom/release.yml?branch=main&label=docker&logo=docker&logoColor=white)](https://github.com/justanormaluserguy/streamforge_custom/actions/workflows/release.yml)
+[![License](https://img.shields.io/github/license/justanormaluserguy/streamforge_custom)](LICENSE)
 
 </div>
 
@@ -191,6 +192,9 @@ server.
     here), what's downloading, and recent requests.
   - *autobrr:* releases seen, sent to your clients and filtered out, recent
     releases, and whether each IRC network is healthy.
+  - *Quasarr:* native DDL integration (`/api/v1`, Quasarr 9+) with pending
+    CAPTCHAs (one-click **Solve CAPTCHA** links to Quasarr), filterable
+    downloads with retry and remove actions, and sources & downloader health.
   - *Jellyfin maintenance:* admins can scan all libraries or one, refresh a
     library's metadata, and run or stop Jellyfin's scheduled tasks.
 - **System status.** A background monitor checks every service on an interval
@@ -290,8 +294,9 @@ server.
   admin-only.
 - **Download clients.** Connect qBittorrent, Transmission, BiglyBT, rTorrent, Deluge, SABnzbd, NZBGet or Haul
   for real transfer speeds and a Downloads page listing everything in each
-  client. Admins can pause and resume, remove (with or without files) and set
-  speed limits.
+  client (including per-download hoster pills and dynamic hoster quotas for
+  Haul on both the Downloads page and Dashboard widget). Admins can pause and
+  resume, remove (with or without files) and set speed limits.
 - **Global search.** Press ⌘K / Ctrl+K (or `/`) to search Jellyfin, every
   Sonarr/Radarr instance, Lidarr and Readarr at once, and jump to any page.
   New titles come from Seerr, where people can request them in their own
@@ -491,7 +496,7 @@ All you need is Docker and a Jellyfin, Plex, Emby or Silo server it can reach.
 ```yaml
 services:
   streamforge:
-    image: ghcr.io/ashveebee/streamforge:latest
+    image: ghcr.io/justanormaluserguy/streamforge_custom:latest
     container_name: streamforge
     ports:
       - "4000:4000"
@@ -514,7 +519,7 @@ docker run -d --name streamforge \
   -p 4000:4000 \
   -v streamforge-data:/data \
   --restart unless-stopped \
-  ghcr.io/ashveebee/streamforge:latest
+  ghcr.io/justanormaluserguy/streamforge_custom:latest
 ```
 
 The `/data` volume holds the settings database. Keep it, or you'll need to set
@@ -589,8 +594,10 @@ notes below are mostly about **Plex**.
   per-user watch data needs each user's own token.
 - **Plex sign-in:** **Sign in with Plex**. The server's owner is an administrator.
   People the server is shared with are members, and can sign in when Settings
-  → Access allows it. Two-factor sign-in works as usual. StreamForge never
-  sees anyone's Plex password; plex.tv handles the sign-in.
+  → Access allows it. Two-factor sign-in works as usual. The Plex OAuth PIN is
+  created directly from your browser (avoiding Plex's foreign-device Security
+  Alert), the login popup closes automatically once approved, and StreamForge
+  never sees anyone's Plex password; plex.tv handles the sign-in.
 - **Works the same:** dashboard, Now Playing (with stop), the Plex page with
   libraries, users, recently added and scans, Stats, your page (On Deck from
   Plex), ⌘K search, Library health, cleanup suggestions, the weekly digest,

@@ -96,7 +96,7 @@ services:
     restart: unless-stopped
 
   streamforge:
-    image: ghcr.io/ashveebee/streamforge:latest
+    image: ghcr.io/justanormaluserguy/streamforge_custom:latest
     container_name: streamforge
     ports:
       - "4000:4000"
