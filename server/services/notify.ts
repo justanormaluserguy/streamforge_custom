@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { createActionToken } from './pushActions.js';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { readPref, writePref } from '../lib/db.js';
 import { requestRaw, UpstreamError } from '../lib/http.js';
 import { keyHint } from '../settings.js';
